@@ -1,21 +1,37 @@
 /* =========================================================
    CRYSTAL NEON — base stylesheet
    Direction: technical HUD. IBM Plex superfamily (Mono for
-   latin labels, Sans JP for body/headings), near-black base,
-   cyan reserved as a scarce accent, faceted cut-corner motif.
+   latin labels, Sans JP for body/headings), light mode by
+   default with dark theme toggle, cyan reserved as a scarce
+   accent, faceted cut-corner motif.
    ========================================================= */
 
 :root {
-  --bg: #050a0e;
-  --bg-raised: #0a1218;
-  --line: rgba(158, 199, 212, 0.16);
-  --line-strong: rgba(158, 199, 212, 0.34);
-  --cyan: #00eaff;
-  --cyan-soft: #7df3ff;
-  --cyan-deep: #0e8b9c;
-  --ink: #e6f2f5;
-  --ink-dim: #9db4bc;
-  --ink-faint: #627982;
+  color-scheme: light;
+  --bg: #f4f8fa;
+  --bg-raised: #eaf1f5;
+  --header-bg: rgba(244, 248, 250, 0.88);
+  --drawer-bg: #edf3f6;
+  --line: rgba(13, 39, 51, 0.14);
+  --line-strong: rgba(13, 39, 51, 0.28);
+  --cyan: #007082;
+  --cyan-soft: #005260;
+  --cyan-deep: #008da3;
+  --btn-primary-ink: #ffffff;
+  --selection-ink: #ffffff;
+  --ink: #0d2028;
+  --ink-dim: #3c5560;
+  --ink-faint: #58717c;
+
+  --crystal-fill-1: rgba(0, 112, 130, 0.08);
+  --crystal-fill-2: rgba(0, 112, 130, 0.04);
+  --crystal-stroke: #007082;
+
+  --thumb-sat: 42%;
+  --thumb-base-l: 90%;
+  --thumb-plane-1-l: 82%;
+  --thumb-plane-2-l: 75%;
+  --thumb-edge-l: 38%;
 
   --font-mono: "IBM Plex Mono", "Consolas", monospace;
   --font-sans: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
@@ -25,6 +41,34 @@
   --bevel-lg: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050a0e;
+  --bg-raised: #0a1218;
+  --header-bg: rgba(5, 10, 14, 0.88);
+  --drawer-bg: #070d12;
+  --line: rgba(158, 199, 212, 0.16);
+  --line-strong: rgba(158, 199, 212, 0.34);
+  --cyan: #00eaff;
+  --cyan-soft: #7df3ff;
+  --cyan-deep: #0e8b9c;
+  --btn-primary-ink: #02171b;
+  --selection-ink: #02171b;
+  --ink: #e6f2f5;
+  --ink-dim: #9db4bc;
+  --ink-faint: #627982;
+
+  --crystal-fill-1: rgba(0, 234, 255, 0.07);
+  --crystal-fill-2: rgba(0, 234, 255, 0.035);
+  --crystal-stroke: #00eaff;
+
+  --thumb-sat: 50%;
+  --thumb-base-l: 7%;
+  --thumb-plane-1-l: 12%;
+  --thumb-plane-2-l: 16%;
+  --thumb-edge-l: 70%;
 }
 
 * { box-sizing: border-box; }
@@ -47,7 +91,7 @@ body {
 
 ::selection {
   background: var(--cyan);
-  color: #02171b;
+  color: var(--selection-ink);
 }
 
 a {
@@ -86,9 +130,32 @@ main, header, footer { position: relative; z-index: 1; }
   align-items: center;
   justify-content: space-between;
   padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
-  background: rgba(5, 10, 14, 0.88);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(8px);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.theme-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  padding: 0.38rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.theme-toggle:hover {
+  color: var(--cyan-soft);
+  border-color: var(--cyan);
 }
 
 .logo {
@@ -186,6 +253,9 @@ main, header, footer { position: relative; z-index: 1; }
   pointer-events: none;
 }
 .hero-visual svg { width: 100%; height: auto; display: block; }
+.crystal-plane-1 { fill: var(--crystal-fill-1); }
+.crystal-plane-2 { fill: var(--crystal-fill-2); }
+.crystal-edge { stroke: var(--crystal-stroke); }
 
 .btn {
   font-family: var(--font-mono);
@@ -199,7 +269,7 @@ main, header, footer { position: relative; z-index: 1; }
 .btn:active { transform: translateY(1px); }
 .btn-primary {
   background: var(--cyan);
-  color: #02171b;
+  color: var(--btn-primary-ink);
   clip-path: var(--bevel);
 }
 .btn-primary:hover { background: var(--cyan-soft); }
@@ -353,9 +423,9 @@ section {
   position: relative;
   /* faceted crystal surface: hard-stop planes in the card's hue */
   background:
-    linear-gradient(118deg, hsl(var(--hue, 190) 50% 12% / 0.9) 0 34%, transparent 34%),
-    linear-gradient(-62deg, hsl(var(--hue, 190) 55% 16% / 0.8) 0 26%, transparent 26%),
-    hsl(var(--hue, 190) 45% 7%);
+    linear-gradient(118deg, hsl(var(--hue, 190) var(--thumb-sat) var(--thumb-plane-1-l) / 0.9) 0 34%, transparent 34%),
+    linear-gradient(-62deg, hsl(var(--hue, 190) calc(var(--thumb-sat) + 5%) var(--thumb-plane-2-l) / 0.8) 0 26%, transparent 26%),
+    hsl(var(--hue, 190) calc(var(--thumb-sat) - 5%) var(--thumb-base-l));
   transition: border-color 0.25s var(--ease);
 }
 .work-thumb::after {
@@ -364,8 +434,8 @@ section {
   inset: 0;
   /* facet edge highlights along the plane breaks */
   background:
-    linear-gradient(118deg, transparent calc(34% - 1px), hsl(var(--hue, 190) 85% 70% / 0.55) calc(34% - 1px) 34%, transparent 34%),
-    linear-gradient(-62deg, transparent calc(26% - 1px), hsl(var(--hue, 190) 85% 70% / 0.4) calc(26% - 1px) 26%, transparent 26%);
+    linear-gradient(118deg, transparent calc(34% - 1px), hsl(var(--hue, 190) 85% var(--thumb-edge-l) / 0.55) calc(34% - 1px) 34%, transparent 34%),
+    linear-gradient(-62deg, transparent calc(26% - 1px), hsl(var(--hue, 190) 85% var(--thumb-edge-l) / 0.4) calc(26% - 1px) 26%, transparent 26%);
   opacity: 0.45;
   transition: opacity 0.25s var(--ease);
 }
@@ -476,7 +546,7 @@ section {
     right: 0;
     height: 100vh;
     width: min(78vw, 320px);
-    background: #070d12;
+    background: var(--drawer-bg);
     border-left: 1px solid var(--line);
     flex-direction: column;
     justify-content: center;

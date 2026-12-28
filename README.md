@@ -63,4 +63,4 @@ git push -u origin main
 
 ## ライセンス
 
-特に指定がない場合は自由に改変・利用してください。
+[MIT License](LICENSE)（Copyright (c) 2026 QuQuLa89）
