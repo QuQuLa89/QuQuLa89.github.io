@@ -10,20 +10,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>
+  try {
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 
 <header class="site-header">
   <a href="#top" class="logo">CRYSTAL<span>NEON</span></a>
-  <nav class="nav">
-    <a href="#concept">About</a>
-    <a href="#facets">Stack</a>
-    <a href="#works">Works</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="nav-toggle" id="navToggle" aria-label="メニュー切り替え" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="header-controls">
+    <nav class="nav">
+      <a href="#concept">About</a>
+      <a href="#facets">Stack</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="ダークモードに切り替え" aria-pressed="false">DARK</button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="メニュー切り替え" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="top">
@@ -46,10 +56,10 @@
     </div>
     <div class="hero-visual" aria-hidden="true">
       <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
-        <polygon points="100,6 30,58 100,90" fill="rgba(0,234,255,0.07)"/>
-        <polygon points="100,90 52,164 100,234 148,164" fill="rgba(0,234,255,0.035)"/>
-        <polygon points="100,6 170,58 148,164 100,234 52,164 30,58" stroke="#00eaff" stroke-opacity="0.6" stroke-width="1"/>
-        <path d="M100 6 L100 90 M30 58 L100 90 L170 58 M100 90 L52 164 M100 90 L148 164 M52 164 L148 164" stroke="#00eaff" stroke-opacity="0.3" stroke-width="1"/>
+        <polygon class="crystal-plane-1" points="100,6 30,58 100,90"/>
+        <polygon class="crystal-plane-2" points="100,90 52,164 100,234 148,164"/>
+        <polygon class="crystal-edge" points="100,6 170,58 148,164 100,234 52,164 30,58" stroke-opacity="0.6" stroke-width="1"/>
+        <path class="crystal-edge" d="M100 6 L100 90 M30 58 L100 90 L170 58 M100 90 L52 164 M100 90 L148 164 M52 164 L148 164" stroke-opacity="0.3" stroke-width="1"/>
       </svg>
     </div>
     <div class="scroll-hint" aria-hidden="true"><span></span>SCROLL</div>
